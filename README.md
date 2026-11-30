@@ -11,6 +11,9 @@ python -m http.server 8765 --bind 127.0.0.1 --directory site
 
 Then open http://localhost:8765. It needs an internet connection for map tiles, libraries, fonts, forecasts and drive times. It's a static site with no build step.
 
+## Publish
+The live site is at https://skidude89.github.io/nebc/. Every push to `main` publishes the `site/` folder as is, using [.github/workflows/pages.yml](.github/workflows/pages.yml). Rebuild and commit the data and tiles before you push.
+
 ## Rebuild the data
 Edit `data/source/zones.json` (GBA entries), `data/source/cta_zones.json` (CTA zones) or `data/source/tours.json` (guidebook tours), then:
 
