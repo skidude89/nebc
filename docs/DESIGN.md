@@ -12,7 +12,7 @@ One idea per surface, so the retro feel doesn't turn into costume.
 | Parka stripe | Three-stripe ski jackets | The rule under the header |
 | Printed trail map | Hand-printed topo posters | The custom map style, which is the centrepiece |
 | Enamel pin | Ski-area lapel pins | Map markers (see Map symbols) |
-| Letter board | The lodge conditions board | The forecast strip |
+| Letter board | The lodge conditions board | The 48-hour forecast totals |
 | Arched card | Routed wooden signs | Cards, panels and the zone masthead |
 
 **Colour.** Walnut `#2B1A10`, spruce `#1F4A3D`, tomato `#B8402A`, pumpkin `#E4761F`, mustard `#EBAA2B`, wool `#E8D5AC`, snow `#FBF5E6`, sky `#8DB6C0`. Tomato is also the avalanche colour. Sky marks forecast snow.
@@ -79,6 +79,14 @@ A descent line is rated by its **steepest sustained pitch**: the steepest 60 m (
 - **Trail (generated):** geometry, top, base, vertical, length, average and steepest pitch, 90th-percentile ground angle, share at 30° or more, aspect histogram, profile.
 
 Published and measured numbers are never blended. Each elevation figure on a zone page says which it is.
+
+## Forecast
+The zone page shows, in this order: warnings, 48-hour totals, an hourly chart and a day-by-day outlook with the written forecast. `site/js/wxdata.js` does the numbers and `site/js/wxview.js` draws them.
+
+- **Warnings** come from the next 48 hours: rain; freezing rain or sleet; a thaw (35° or more) followed by a freeze (28° or less); gusts of 35 mph or more. They describe the forecast and never say whether it's safe to go. Home cards show them as short tags. **The thresholds are a proposal.**
+- **Missing is not zero.** NWS amounts usually stop after about three days. A total shows a dash unless the data covers the whole period.
+- **Water** is total precipitation, melted. NWS doesn't report rain separately from snow's water.
+- The page gives the elevation of the NWS forecast square, which can differ from the pin's.
 
 ## Forecast and avalanche links
 | Link | Shown for |

@@ -3,6 +3,8 @@ import { aspectRose, aspectNote, profileChart, wireProfile, SECTOR_NAMES } from 
 import { createMap, addTrails, bounds, pinElement, homeElement, lineKeys } from './map.js';
 import { KINDS } from './symbols.js';
 import * as svc from './services.js';
+import { watchOuts } from './wxdata.js';
+import { renderForecast } from './wxview.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ft = (n) => (n == null ? null : `${Math.round(n).toLocaleString()} ft`);
@@ -177,7 +179,8 @@ export function homeView(root, { zones }) {
     if (!slot || w === undefined) { if (slot) slot.textContent = 'Loading forecast'; return; }
     if (!w) { slot.textContent = 'Forecast unavailable. Open the zone for forecast links.'; return; }
     const p = w.periods[0];
-    slot.innerHTML = `<b>${esc(p.name)}: ${p.temp}°${p.unit}</b> ${esc(p.short)}. <span class="${w.snow48 >= 1 ? 'is-snow' : ''}">${snowText(w)}.</span>`;
+    const flags = watchOuts(w).map((f) => `<span class="wx-tag wx-tag--${f.kind}">${f.short}</span>`).join('');
+    slot.innerHTML = `<b>${esc(p.name)}: ${p.temp}°${p.unit}</b> ${esc(p.short)}. <span class="${w.snow48 >= 1 ? 'is-snow' : ''}">${snowText(w)}.</span>${flags ? `<span class="wx-tags" aria-label="Next 48 hours">${flags}</span>` : ''}`;
   }
 
   function render() {
@@ -376,13 +379,9 @@ function wireForecast(slot, z) {
   let alive = true;
   svc.forecast(z).then((w) => {
     if (!alive) return;
-    slot.innerHTML = `
-      <p class="snow-total ${w.snow48 >= 1 ? 'is-snow' : ''}">${snowText(w)}</p>
-      <ol class="periods">${w.periods.slice(0, 6).map((p) => `<li class="${p.day ? '' : 'is-night'}" title="${esc(p.detail)}">
-        <h4>${esc(p.name)}</h4><p class="periods__temp">${p.temp}°</p><p>${esc(p.short)}</p><p class="periods__wind">Wind ${esc(p.wind)}</p></li>`).join('')}</ol>
-      <p class="periods__detail">${esc(w.periods[0].name)}: ${esc(w.periods[0].detail)}</p>
-      <p class="fine">National Weather Service forecast, issued ${new Date(w.updated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. It’s a forecast, not a report of snow on the ground.</p>`;
-  }).catch(() => {
+    renderForecast(slot, w);
+  }).catch((err) => {
+    console.error(err);
     if (alive) slot.innerHTML = '<p>The live forecast didn’t load. Use the forecast links below.</p>';
   });
   return () => { alive = false; };
@@ -436,7 +435,7 @@ export function zoneView(root, { zones, zone: z }) {
       <div class="col-main">
         ${tourNotes(z)}
         <section><h2>The lay of the land</h2><p class="prose">${esc(z.description)}</p></section>
-        <section><h2>Weather</h2><div data-forecast><p>Loading the forecast</p></div>${forecastLinks(z)}</section>
+        <section><h2>Weather</h2><div class="wx" data-forecast><p>Loading the forecast</p></div>${forecastLinks(z)}</section>
       </div>
       <div class="col-side">
         <section class="panel"><h2>Pitch and aspect</h2>

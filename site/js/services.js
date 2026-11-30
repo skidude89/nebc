@@ -1,4 +1,6 @@
 // Everything that talks to an outside service lives here.
+import { digest, amount } from './wxdata.js';
+
 const store = {
   get(area, k) { try { return JSON.parse(window[area].getItem(k)); } catch { return null; } },
   set(area, k, v) { try { window[area].setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } },
@@ -19,28 +21,8 @@ async function getJSON(url, ms = 15000) {
 const WX_TTL = 30 * 60 * 1000;
 const wxPending = new Map();
 
-/** Hours covered by an ISO 8601 interval such as "2026-01-01T06:00:00+00:00/PT6H". */
-function interval(validTime) {
-  const [start, dur] = validTime.split('/');
-  const m = dur.match(/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/);
-  const from = new Date(start).getTime();
-  return [from, from + ((+m[1] || 0) * 24 + (+m[2] || 0)) * 36e5];
-}
-
-/** Total of an amount series (mm) over the next `hours`, prorating partial intervals. */
-function totalAhead(series, hours) {
-  if (!series?.values?.length) return null;
-  const now = Date.now(), end = now + hours * 36e5;
-  const mm = series.values.reduce((sum, { validTime, value }) => {
-    const [a, b] = interval(validTime);
-    const overlap = Math.max(0, Math.min(b, end) - Math.max(a, now));
-    return sum + (value || 0) * (overlap / (b - a));
-  }, 0);
-  return mm / 25.4;
-}
-
 export function forecast(zone) {
-  const key = `wx:${zone.slug}`;
+  const key = `wx2:${zone.slug}`;
   const hit = store.get('sessionStorage', key);
   if (hit && Date.now() - hit.at < WX_TTL) return Promise.resolve(hit);
   if (!wxPending.has(key)) {
@@ -48,15 +30,8 @@ export function forecast(zone) {
     const job = getJSON(`https://api.weather.gov/points/${lat},${lon}`)
       .then(async ({ properties: p }) => {
         const [fc, grid] = await Promise.all([getJSON(p.forecast), getJSON(p.forecastGridData).catch(() => null)]);
-        const out = {
-          at: Date.now(),
-          updated: fc.properties.updateTime,
-          periods: fc.properties.periods.slice(0, 8).map((x) => ({
-            name: x.name, temp: x.temperature, unit: x.temperatureUnit, wind: `${x.windSpeed} ${x.windDirection}`,
-            short: x.shortForecast, detail: x.detailedForecast, day: x.isDaytime,
-          })),
-          snow48: grid ? totalAhead(grid.properties.snowfallAmount, 48) : null,
-        };
+        const out = digest(fc, grid);
+        out.snow48 = amount(out.snow, Date.now(), Date.now() + 48 * 36e5);
         store.set('sessionStorage', key, out);
         return out;
       })
