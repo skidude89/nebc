@@ -1,0 +1,4 @@
+# Copyrighted books and other PDFs stay out of the repo
+*.pdf
+.claude/
+__pycache__/

@@ -1,0 +1,734 @@
+[
+  {
+    "slug": "sunrise-bowl",
+    "name": "Sunrise Bowl",
+    "kind": "cta",
+    "town": "Goshen",
+    "state": "VT",
+    "subregion": "Brandon Gap",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.833385,
+      -72.9634289
+    ],
+    "drive": [
+      43.8396825,
+      -72.9685842
+    ],
+    "tagline": "Brandon Gap’s gentlest terrain, in braided lines.",
+    "description": "About 500 feet of vertical on several braided lines, described as some of the least challenging terrain at Brandon Gap. The skin track leaves the Long Trail about three quarters of a mile south of the parking lot and climbs through the bowl.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": 500,
+      "tour": null,
+      "ability": [
+        "intermediate"
+      ],
+      "aspectNote": null
+    },
+    "parking": "Long Trail parking lot at Brandon Gap. CTA’s map lists 3255 Gap Road, Goshen.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "Remote and unpatrolled. Help can take a long time to arrive."
+      }
+    ],
+    "access": "Green Mountain National Forest. CTA says the zones are open to everyone at no cost. Cutting vegetation is not allowed.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/brandon-gap-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf"
+  },
+  {
+    "slug": "goshen-mountain",
+    "name": "Goshen Mountain",
+    "kind": "cta",
+    "town": "Goshen",
+    "state": "VT",
+    "subregion": "Brandon Gap",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.8319306,
+      -72.9706746
+    ],
+    "drive": [
+      43.8396825,
+      -72.9685842
+    ],
+    "tagline": "High summit meadows above steeper glades.",
+    "description": "Continue up the skin track past Sunrise Bowl to the summit. Open high-elevation meadows give low-angle turns and long views on clear days. The zone below runs from moderately steep on the skier’s right to steeper toward the left. All lines end at a skin track that climbs a short way back to the Long Trail lot.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [
+        "intermediate",
+        "advanced"
+      ],
+      "aspectNote": null
+    },
+    "parking": "Long Trail parking lot at Brandon Gap. CTA’s map lists 3255 Gap Road, Goshen.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "CTA’s map marks a stream crossing, boulders and cliffs near the bottom of this zone."
+      },
+      {
+        "level": "etiquette",
+        "text": "Remote and unpatrolled. Help can take a long time to arrive."
+      }
+    ],
+    "access": "Green Mountain National Forest. CTA says the zones are open to everyone at no cost. Cutting vegetation is not allowed.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/brandon-gap-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf"
+  },
+  {
+    "slug": "bear-brook-bowl",
+    "name": "Bear Brook Bowl",
+    "kind": "cta",
+    "town": "Goshen",
+    "state": "VT",
+    "subregion": "Brandon Gap",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.8287767,
+      -72.9389079
+    ],
+    "drive": [
+      43.8398628,
+      -72.9503026
+    ],
+    "tagline": "Challenging braided lines with natural features.",
+    "description": "About 1,300 feet of vertical in braided lines, with challenging skiing and natural features. The skin track starts at the Bear Brook Trailhead and tops out just below the ridge. It continues to the Chittenden Brook Trail, which leads to the Chittenden Brook Hut, or by the Long Trail to No-Name.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": 1300,
+      "tour": null,
+      "ability": [
+        "advanced"
+      ],
+      "aspectNote": null
+    },
+    "parking": "Bear Brook Trailhead, about 1 mile east of the top of Brandon Gap. CTA’s map lists 8107 Brandon Mountain Road, Rochester.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "CTA’s map marks a stream crossing near the bottom of this zone."
+      },
+      {
+        "level": "etiquette",
+        "text": "Remote and unpatrolled. Help can take a long time to arrive."
+      }
+    ],
+    "access": "Green Mountain National Forest. CTA says the zones are open to everyone at no cost. Cutting vegetation is not allowed.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/brandon-gap-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf"
+  },
+  {
+    "slug": "no-name",
+    "name": "No-Name",
+    "kind": "cta",
+    "town": "Goshen",
+    "state": "VT",
+    "subregion": "Brandon Gap",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.8319097,
+      -72.9495865
+    ],
+    "drive": [
+      43.8398628,
+      -72.9503026
+    ],
+    "tagline": "Moderate braided lines from the Bear Brook Trailhead.",
+    "description": "About 1,100 feet of vertical in braided lines on more moderate terrain. The skin track starts at the Bear Brook Trailhead and tops out on the Long Trail at about 2,900 feet. You can also reach it along the Long Trail from the lot at the top of Brandon Gap.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": 1100,
+      "tour": null,
+      "ability": [
+        "intermediate"
+      ],
+      "aspectNote": null
+    },
+    "parking": "Bear Brook Trailhead, about 1 mile east of the top of Brandon Gap. CTA’s map lists 8107 Brandon Mountain Road, Rochester.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "Remote and unpatrolled. Help can take a long time to arrive."
+      }
+    ],
+    "access": "Green Mountain National Forest. CTA says the zones are open to everyone at no cost. Cutting vegetation is not allowed.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/brandon-gap-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/BrandonGapMap2019-1.pdf"
+  },
+  {
+    "slug": "skidoo",
+    "ratingCaveat": "The mapped lines come from OpenStreetMap volunteers and haven’t been checked against CTA’s map. They may not show all the terrain.",
+    "name": "Skidoo",
+    "kind": "cta",
+    "town": "Braintree",
+    "state": "VT",
+    "subregion": "Braintree Range",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.945193,
+      -72.7797658
+    ],
+    "drive": [
+      43.9433817,
+      -72.7505579
+    ],
+    "tagline": "Glades below Skidoo peak in the Braintree Mountain Forest.",
+    "description": "A glade zone in the area the Ridgeline Outdoor Collective has been developing with the landowner. CTA’s map shows an uphill-only track and the Bell Gates Cabin near the bottom of the glades. The terrain is on the eastern flank of the Braintree Range, in a 1,547-acre forest donated in 2013.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Trailhead kiosk at Riford Brook Road and Laroque Road. CTA’s map lists 2576 Riford Brook Road, Braintree. No roadside parking.",
+    "alerts": [
+      {
+        "level": "access",
+        "text": "No roadside parking. There is private property near the access routes, including a no-trespassing area on CTA’s map. Stay on the marked trails."
+      },
+      {
+        "level": "etiquette",
+        "text": "This is a neighborhood. Keep quiet at the lot and in the posted quiet zones along the lower Haul Road skin track. The speed limit is 30 mph."
+      }
+    ],
+    "access": "Braintree Mountain Forest, which CTA says was donated to the New England Forestry Foundation. No motor vehicles or bikes.",
+    "avenzaUrl": null,
+    "osm": [
+      {
+        "ids": [
+          1349102859
+        ],
+        "name": "Skidoo line A",
+        "unnamed": true
+      },
+      {
+        "ids": [
+          1349102860
+        ],
+        "name": "Skidoo line B",
+        "unnamed": true
+      },
+      {
+        "ids": [
+          1349102861
+        ],
+        "name": "Skidoo line C",
+        "unnamed": true
+      },
+      {
+        "ids": [
+          1349102862
+        ],
+        "name": "Skidoo line D",
+        "unnamed": true
+      },
+      {
+        "ids": [
+          1349102863
+        ],
+        "name": "Skidoo line E",
+        "unnamed": true
+      },
+      {
+        "ids": [
+          1349100107
+        ],
+        "name": "Skidoo Up Track",
+        "role": "up"
+      }
+    ],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/braintree-mountain-forest-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/mapBMF_021521.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/mapBMF_021521.pdf"
+  },
+  {
+    "slug": "twin-peaks",
+    "ratingCaveat": "The mapped lines come from OpenStreetMap volunteers and haven’t been checked against CTA’s map. They may not show all the terrain.",
+    "name": "Twin Peaks",
+    "kind": "cta",
+    "town": "Braintree",
+    "state": "VT",
+    "subregion": "Braintree Range",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      43.9373131,
+      -72.7764184
+    ],
+    "drive": [
+      43.9433817,
+      -72.7505579
+    ],
+    "tagline": "Glades below Twin Peaks in the Braintree Mountain Forest.",
+    "description": "A glade zone in the area the Ridgeline Outdoor Collective has been developing with the landowner. CTA’s map shows a suggested access route to the glades from the Haul Road. The terrain is on the eastern flank of the Braintree Range, in a 1,547-acre forest donated in 2013.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Trailhead kiosk at Riford Brook Road and Laroque Road. CTA’s map lists 2576 Riford Brook Road, Braintree. No roadside parking.",
+    "alerts": [
+      {
+        "level": "access",
+        "text": "No roadside parking. There is private property near the access routes, including a no-trespassing area on CTA’s map. Stay on the marked trails."
+      },
+      {
+        "level": "etiquette",
+        "text": "This is a neighborhood. Keep quiet at the lot and in the posted quiet zones along the lower Haul Road skin track. The speed limit is 30 mph."
+      }
+    ],
+    "access": "Braintree Mountain Forest, which CTA says was donated to the New England Forestry Foundation. No motor vehicles or bikes.",
+    "avenzaUrl": null,
+    "osm": [
+      {
+        "ids": [
+          1349102865
+        ],
+        "name": "Twin Peaks line",
+        "unnamed": true
+      }
+    ],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/braintree-mountain-forest-rasta/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/mapBMF_021521.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Ridgeline Outdoor Collective",
+        "url": "https://catamounttrail.org/cta-chapters/ridgeline/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/mapBMF_021521.pdf"
+  },
+  {
+    "slug": "dutch-hill",
+    "ratingCaveat": "Only some of the runs on DHASH’s map are mapped here, and the glades aren’t. Steeper terrain may be missing.",
+    "name": "Dutch Hill",
+    "kind": "cta",
+    "town": "Readsboro",
+    "state": "VT",
+    "subregion": "Southern Vermont",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      42.8173073,
+      -73.0010048
+    ],
+    "drive": [
+      42.8192059,
+      -73.0060152
+    ],
+    "tagline": "Old ski-area runs and glades, now open to backcountry skiers.",
+    "description": "A ski area that closed in the mid-1980s, now managed for backcountry skiing by the Green Mountain National Forest and DHASH. DHASH’s 2020 map shows a 0.9 mile uptrack with blue markers from the parking area to the top, and calls the uptrack the easiest way down. Run entrances are signed. Glades aren’t marked.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "910 VT Route 100, Readsboro. DHASH’s map marks a spot across the road where you shouldn’t park.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "Cell service is limited. A snowmobile trail crosses the ski runs. DHASH’s map flags a steep spot near the gladed terrain."
+      }
+    ],
+    "access": "Green Mountain National Forest. Forest Service rules apply.",
+    "avenzaUrl": null,
+    "osm": [
+      {
+        "ids": [
+          1005289049
+        ],
+        "name": "Lift Line"
+      },
+      {
+        "ids": [
+          1005289052
+        ],
+        "name": "Yankee Doodle"
+      },
+      {
+        "ids": [
+          1482971493
+        ],
+        "name": "Skin track",
+        "role": "up"
+      }
+    ],
+    "knownTrails": [
+      "Dyke",
+      "Connector"
+    ],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/dutch-hill-recreation-area-dhash/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "CTA printable zone map (PDF)",
+        "url": "https://catamounttrail.org/wp-content/uploads/dutchHillMap_geoPDF.pdf",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Dutch Hill Alliance of Skiers and Hikers",
+        "url": "https://catamounttrail.org/cta-chapters/dutch-hill-association-of-skiers-hikers-dhash/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/dutchHillMap_geoPDF.pdf"
+  },
+  {
+    "slug": "dover-town-forest",
+    "name": "Dover Town Forest",
+    "kind": "cta",
+    "town": "Dover",
+    "state": "VT",
+    "subregion": "Southern Vermont",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      42.9734052,
+      -72.823721
+    ],
+    "drive": [
+      42.9690278,
+      -72.8208889
+    ],
+    "tagline": "A town forest touring and backcountry ski network.",
+    "description": "A trail and backcountry touring network run as a partnership between the Dover Town Forest Conservation Commission, the Town of Dover, the US Forest Service and SoVTA. We found no terrain details on CTA’s map.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Dover Town Forest parking point on CTA’s map.",
+    "alerts": [],
+    "access": "Town forest, run in partnership with SoVTA.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA backcountry zones page and map",
+        "url": "https://catamounttrail.org/bc-zones/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "Southern Vermont Trail Association",
+        "url": "https://catamounttrail.org/cta-chapters/southern-vermont-trails-association-sovta/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": null
+  },
+  {
+    "slug": "horace-hill",
+    "name": "Horace Hill",
+    "kind": "cta",
+    "town": "Dover",
+    "state": "VT",
+    "subregion": "Southern Vermont",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      42.9389173,
+      -72.8604775
+    ],
+    "drive": [
+      42.9425,
+      -72.8606389
+    ],
+    "tagline": "A touring and backcountry ski network in Dover.",
+    "description": "A trail and backcountry touring network made possible by a partnership between the Town of Dover, the Caplan family and SoVTA. We found no terrain details on CTA’s map.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Horace Hill parking point on CTA’s map.",
+    "alerts": [],
+    "access": "Partnership access. Check current terms before you go.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA backcountry zones page and map",
+        "url": "https://catamounttrail.org/bc-zones/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "Southern Vermont Trail Association",
+        "url": "https://catamounttrail.org/cta-chapters/southern-vermont-trails-association-sovta/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": null
+  },
+  {
+    "slug": "mt-hor-glades",
+    "name": "Mt. Hor Glades",
+    "kind": "cta",
+    "town": "Westmore and Sutton",
+    "state": "VT",
+    "subregion": "Northeast Kingdom",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      44.7120173,
+      -72.0507503
+    ],
+    "drive": [
+      44.7103513,
+      -72.0240528
+    ],
+    "tagline": "Glades on Mt. Hor in Willoughby State Forest.",
+    "description": "Glades on Mt. Hor. The 2018 state map marks black diamond terrain around Knee Deep and Deep End and shows Baby Bowl lower down.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Parking point on CTA’s map for Willoughby State Forest. Check the current trailhead and winter parking before you go.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "The 2018 state map marks a steep caution on Mt. Hor."
+      },
+      {
+        "level": "etiquette",
+        "text": "The area is shared with Nordic ski and snowshoe trails. Watch for others where your route crosses them."
+      }
+    ],
+    "access": "Willoughby State Forest. The 2018 state map says the glades are managed in cooperation with NEKBC. Unauthorized cutting is prohibited.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [
+      "Knee Deep",
+      "Deep End",
+      "Baby Bowl"
+    ],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/willoughby-state-forest-nekbc/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "2018 state ski trail map, via CTA",
+        "url": "https://catamounttrail.org/wp-content/uploads/willoughbyStateForest_Map-1024x609.jpg",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Northeast Kingdom Backcountry Coalition",
+        "url": "https://catamounttrail.org/cta-chapters/northeast-kingdom-backcountry-coalition-nekbc/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/willoughbyStateForest_Map-1024x609.jpg"
+  },
+  {
+    "slug": "bartlett-mountain",
+    "name": "Bartlett Mountain",
+    "kind": "cta",
+    "town": "Westmore and Sutton",
+    "state": "VT",
+    "subregion": "Northeast Kingdom",
+    "whiteMountains": false,
+    "mwac": null,
+    "pin": [
+      44.7094859,
+      -72.0356012
+    ],
+    "drive": [
+      44.7103513,
+      -72.0240528
+    ],
+    "tagline": "Glades on Bartlett Mountain in Willoughby State Forest.",
+    "description": "Glades on Bartlett Mountain. The 2018 state map names Skinny Dipper, Mountain Maid and Humble Pie and shows black diamond markers in this area.",
+    "published": {
+      "base": null,
+      "top": null,
+      "vertical": null,
+      "tour": null,
+      "ability": [],
+      "aspectNote": null
+    },
+    "parking": "Parking point on CTA’s map for Willoughby State Forest. Check the current trailhead and winter parking before you go.",
+    "alerts": [
+      {
+        "level": "etiquette",
+        "text": "The area is shared with Nordic ski and snowshoe trails. Watch for others where your route crosses them."
+      }
+    ],
+    "access": "Willoughby State Forest. The 2018 state map says the glades are managed in cooperation with NEKBC. Unauthorized cutting is prohibited.",
+    "avenzaUrl": null,
+    "osm": [],
+    "knownTrails": [
+      "Skinny Dipper",
+      "Mountain Maid",
+      "Humble Pie"
+    ],
+    "gbaUrl": null,
+    "extraLinks": [
+      {
+        "label": "CTA zone page",
+        "url": "https://catamounttrail.org/bc-zones/bc-zones/willoughby-state-forest-nekbc/",
+        "note": "Zone facts and map points, summarised. Check it for current notices."
+      },
+      {
+        "label": "2018 state ski trail map, via CTA",
+        "url": "https://catamounttrail.org/wp-content/uploads/willoughbyStateForest_Map-1024x609.jpg",
+        "note": "Trail layout. Check the date on it, and save it before you lose signal."
+      },
+      {
+        "label": "Northeast Kingdom Backcountry Coalition",
+        "url": "https://catamounttrail.org/cta-chapters/northeast-kingdom-backcountry-coalition-nekbc/",
+        "note": "The CTA chapter for this zone."
+      }
+    ],
+    "mapUrl": "https://catamounttrail.org/wp-content/uploads/willoughbyStateForest_Map-1024x609.jpg"
+  }
+]
