@@ -159,12 +159,13 @@ export function homeView(root, { zones }) {
     return `<li class="card" data-slug="${z.slug}">
       <a href="#/zone/${z.slug}">
         <div class="card__top">
-          <div><h2>${esc(z.name)}</h2><p class="card__where">${esc(z.town)}, ${z.state}${z.kind === 'glade' ? '' : `. ${KINDS[z.kind].label}`}</p></div>
+          <div><h2>${esc(z.name)}</h2><p class="card__where">${z.subregion === 'Brandon Gap' ? 'Brandon Gap, ' : ''}${esc(z.town)}, ${z.state}${z.kind === 'glade' ? '' : `. ${KINDS[z.kind].label}`}</p></div>
           ${t ? `<p class="card__drive"><b>${svc.driveText(t.minutes)}</b><span>${t.miles} mi</span></p>` : ''}
         </div>
         <p class="card__facts"><span>${verticalText(z)}</span>${faces ? `<span>Faces ${faces.short}</span>` : ''}</p>
         <div class="card__rating">${z.measured ? '<span class="card__label">Mapped lines</span>' : ''}${pitchSpan(z)}${z.ratingCaveat ? '<span class="card__partial">Doesn’t cover all terrain</span>' : ''}</div>
         <p class="card__wx" data-wx></p>
+        ${z.closed ? '<p class="card__avy">Reported closed. Check before you go</p>' : ''}
         ${z.alerts.some((a) => a.level === 'avalanche') ? '<p class="card__avy">Avalanche hazard warning</p>' : ''}
       </a></li>`;
   }
@@ -368,7 +369,7 @@ function trailTable(z) {
       <thead><tr><th>Descent line</th><th><a href="#/scale">Rating</a></th><th>Steepest 200 ft</th><th>Average</th><th>Vertical</th><th>Length</th><th>Faces</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${up.length ? `<h3>Skin tracks</h3><ul class="uptracks">${up.map((t) => `<li><a href="#/zone/${z.slug}/${t.slug}">${esc(t.name)}</a><span>${ft(t.vertical)} gain, ${t.miles.toFixed(2)} mi</span></li>`).join('')}</ul>` : ''}
-    <p class="fine">Lines come from OpenStreetMap volunteers and measurements from USGS elevation data. ${z.kind === 'cta' ? 'CTA' : 'GBA'} hasn’t reviewed them, and a mapped line may cover only part of a run.</p>${known}</section>`;
+    <p class="fine">Lines come from OpenStreetMap volunteers and measurements from USGS elevation data. ${z.kind === 'cta' ? 'CTA' : 'GBA'} hasn’t reviewed them, and a mapped line may cover only part of a run.</p>${sketched}${known}</section>`;
 }
 
 function wireForecast(slot, z) {

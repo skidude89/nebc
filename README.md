@@ -71,4 +71,7 @@ Add `--only "Name" "Other name"` to import some of the lines. They're drawn as u
 - 6 GBA entries have no lines: West Side, Hypnosis, Page Hill, Ski Tow, PRKR MTN and Cooley-Jericho. (OpenStreetMap has two short unnamed lines near Ski Tow that we left out.)
 - Six descent lines have placeholder names (Baldface and Black & White). Our matching of OpenStreetMap lines to GBA zones is based on location and names, and GBA hasn't confirmed it.
 - CTA zones are the 11 shown as active on CTA’s public map (read 2026-11-30). Lines are mapped for Skidoo, Twin Peaks and Dutch Hill only. The six Braintree descent lines have placeholder names, and CTA hasn’t confirmed any match. Left out: Bolton (not CTA-managed), Kirby Ridge and Moose Haven (filed as “NOT IN USE” on the map, though the web page lists them), Section 19 and the Sterling Valley trails (no map points) and the Massachusetts zones.
+- CTA’s Dover Town Forest and Horace Hill pages report both closed for the 2025 season (checked 2026-11-30). A zone with `closed: true` says so on its card.
+- Trail Finder lines for Brandon Gap, Braintree, Dutch Hill and Willoughby are drawn as unrated sketches. Their reuse terms aren’t confirmed. Get permission before publishing.
+- Found but not added: Ridgeline’s Far Away zone (on its 2022 Brandon Gap map) and NEKBC’s East Haven zone. Neither is on CTA’s zone map.
 - No lines are field-checked. The steepest values (up to 51°, in Tuckerman Ravine) come from 200 ft stretches of elevation data under volunteer-drawn lines. Treat them with caution.
