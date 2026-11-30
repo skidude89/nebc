@@ -1,5 +1,5 @@
 // The zone page forecast: warnings, 48-hour totals, an hourly chart and a day-by-day outlook.
-import { ahead, days, watchOuts, snowInches, waterInches, clock, hourOfDay, weekday, monthDay } from './wxdata.js';
+import { ahead, days, watchOuts, snowInches, waterInches, clock, hourOfDay, weekday, monthDay, loadedAt } from './wxdata.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const deg = (v) => (v == null ? '–' : `${v}°`);
@@ -110,7 +110,7 @@ function outlook(w) {
     const night = d.periods.filter((p) => !p.day).pop();
     const nightLine = night && night !== lead && night.short !== lead?.short ? `<small>Night: ${esc(night.short)}</small>` : '';
     const amt = (label, v, cls = '') => `<span class="wx-day__amt ${cls}"><small>${label}</small>${v ?? '<span title="Not forecast this far out">–</span>'}</span>`;
-    return `<li><details>
+    return `<li><details data-day="${d.key}">
       <summary>
         <span class="wx-day__name"><b>${name}</b><small>${monthDay(d.t)}</small></span>
         <span class="wx-day__sky">${esc(lead?.short || 'No summary')}${nightLine}${d.kinds.length ? `<span class="wx-tags">${d.kinds.map((k) => `<span class="wx-tag wx-tag--${k}">${KIND_WORD[k]}</span>`).join('')}</span>` : ''}</span>
@@ -126,25 +126,47 @@ function outlook(w) {
     <p class="fine">Each day runs midnight to midnight, Eastern time. Today counts from now, and the last day may be partial. Water includes melted snow. A dash means there’s no figure for the whole day; amounts usually stop after about three days. Select a day for the written forecast.</p>`;
 }
 
-/** Draws the forecast into `slot`. */
+/** What the reader has open, picked and focused, so a refresh doesn't undo it. */
+function readerState(slot) {
+  const active = slot.contains(document.activeElement) ? document.activeElement : null;
+  return {
+    open: [...slot.querySelectorAll('details[open]')].map((d) => d.dataset.day),
+    focusDay: active?.closest('details')?.dataset.day,
+    focusScrub: !!active?.matches('[data-wx-scrub]'),
+  };
+}
+
+function restore(slot, state) {
+  for (const d of slot.querySelectorAll('details')) {
+    if (state.open.includes(d.dataset.day)) d.open = true;
+    if (d.dataset.day === state.focusDay) d.querySelector('summary').focus({ preventScroll: true });
+  }
+  if (state.focusScrub) slot.querySelector('[data-wx-scrub]')?.focus({ preventScroll: true });
+}
+
+/** Draws the forecast into `slot`, and can be called again to refresh it. */
 export function renderForecast(slot, w) {
+  const state = readerState(slot);
   const hs = ahead(w, 48).hours.slice(0, 48);
   const flags = watchOuts(w);
   const issued = new Date(w.updated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
-  const source = `<p class="fine">National Weather Service forecast, issued ${issued}.${w.elevation != null ? ` It covers a map square averaging about ${w.elevation.toLocaleString()} ft, so lower and higher ground will differ.` : ''} It’s a forecast, not a report of snow on the ground.</p>`;
+  const source = `<p class="fine">National Weather Service forecast, issued ${issued}.${w.elevation != null ? ` It covers a map square averaging about ${w.elevation.toLocaleString()} ft, so lower and higher ground will differ.` : ''} Loaded ${loadedAt(w)} and refreshed while this page is open. It’s a forecast, not a report of snow on the ground.</p>`;
+  const stale = w.refreshFailed ? `<p class="caveat" role="status"><strong>Couldn’t get a newer forecast.</strong> This one was loaded ${loadedAt(w)}. We’ll keep trying while the page is open.</p>` : '';
   // Without hourly data, the written forecast is still worth showing.
   if (!hs.length) {
-    slot.innerHTML = `<p>Hourly details didn’t load. Here’s the written forecast.</p>
+    slot.innerHTML = `${stale}<p>Hourly details didn’t load. Here’s the written forecast.</p>
       ${w.periods.slice(0, 6).map((p) => `<p><b>${esc(p.name)}.</b> ${esc(p.detail)}</p>`).join('')}${source}`;
     return;
   }
   slot.innerHTML = `
+    ${stale}
     ${flags.length ? `<ul class="wx-flags">${flags.map((f) => `<li class="wx-flag wx-flag--${f.kind}"><b>${f.title}</b><span>${f.text}</span></li>`).join('')}</ul>` : ''}
     <h3>Next 48 hours</h3>
     ${totals(w)}
     ${hourly(hs)}
     ${outlook(w)}
     ${source}`;
+  restore(slot, state);
 
   const svg = slot.querySelector('.wx-chart svg');
   if (!svg) return;
@@ -159,12 +181,16 @@ export function renderForecast(slot, w) {
     scrub.value = i;
     scrub.setAttribute('aria-valuetext', read.textContent);
   };
+  // The chosen hour is kept by its time, because a refresh can shift the chart.
+  const pick = (i) => { slot.dataset.hour = hs[i].t; show(i); };
   const point = (e) => {
     const box = svg.getBoundingClientRect();
     const px = ((e.clientX - box.left) / box.width) * W;
-    show(Math.max(0, Math.min(hs.length - 1, Math.floor((px - LEFT) / slotW))));
+    pick(Math.max(0, Math.min(hs.length - 1, Math.floor((px - LEFT) / slotW))));
   };
   svg.addEventListener('pointermove', point);
   svg.addEventListener('pointerdown', point);
-  scrub.addEventListener('input', () => show(+scrub.value));
+  scrub.addEventListener('input', () => pick(+scrub.value));
+  const picked = hs.findIndex((h) => String(h.t) === slot.dataset.hour);
+  if (picked >= 0) show(picked);
 }

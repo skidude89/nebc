@@ -99,6 +99,8 @@ export const weekday = (t, style = 'short') => zoned(t, { weekday: style });
 export const clock = (t) => zoned(t, { hour: 'numeric' });
 export const hourOfDay = (t) => +zoned(t, { hour: '2-digit', hourCycle: 'h23' });
 export const monthDay = (t) => zoned(t, { month: 'short', day: 'numeric' });
+/** When a forecast was fetched, e.g. "Mon 6:05 AM". */
+export const loadedAt = (w) => zoned(w.at, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 
 /** One entry per calendar day (Eastern time), today first and counted from now. */
 export function days(w, now = Date.now(), count = 7) {

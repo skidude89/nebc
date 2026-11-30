@@ -87,6 +87,7 @@ The zone page shows, in this order: warnings, 48-hour totals, an hourly chart an
 - **Missing is not zero.** NWS amounts usually stop after about three days. A total shows a dash unless the data covers the whole period.
 - **Water** is total precipitation, melted. NWS doesn't report rain separately from snow's water.
 - The page gives the elevation of the NWS forecast square, which can differ from the pin's.
+- **Refresh:** each visitor's browser fetches from NWS. There's no server job. While a page is visible it checks every minute, and again on return or reconnect. It refetches after 30 minutes and redraws on new data or a new hour. Failed or partial fetches wait 2 minutes. If a refresh fails, the last full forecast stays, labelled with when it loaded, for up to 6 hours.
 
 ## Forecast and avalanche links
 | Link | Shown for |

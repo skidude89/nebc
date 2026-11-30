@@ -18,13 +18,29 @@ async function getJSON(url, ms = 15000) {
 }
 
 // ---- Weather: National Weather Service API -------------------------------
-const WX_TTL = 30 * 60 * 1000;
+const WX_TTL = 30 * 60 * 1000;      // a full forecast is fetched again after this
+const WX_RETRY = 2 * 60 * 1000;     // wait this long after a failed or partial fetch
+const WX_KEEP = 6 * 60 * 60 * 1000; // never fall back to a forecast older than this
 const wxPending = new Map();
+const wxMemory = new Map(); // still works when storage is full or blocked
+const wxFailedAt = new Map();
 
+/**
+ * The zone's forecast, fetched again once it's stale. If that fails, resolves to
+ * the last full forecast marked `refreshFailed`, or rejects if there's none recent enough.
+ */
 export function forecast(zone) {
   const key = `wx2:${zone.slug}`;
-  const hit = store.get('sessionStorage', key);
-  if (hit && Date.now() - hit.at < WX_TTL) return Promise.resolve(hit);
+  const hit = wxMemory.get(key) || store.get('sessionStorage', key);
+  const partial = hit && !hit.hours.length;
+  if (hit && Date.now() - hit.at < (partial ? WX_RETRY : WX_TTL)) return Promise.resolve(hit);
+  const fallback = (err) => {
+    if (hit && !partial && Date.now() - hit.at < WX_KEEP) return { ...hit, refreshFailed: true };
+    throw err;
+  };
+  if (Date.now() - (wxFailedAt.get(key) ?? -Infinity) < WX_RETRY) {
+    return new Promise((resolve) => resolve(fallback(new Error('forecast-retry-later'))));
+  }
   if (!wxPending.has(key)) {
     const [lat, lon] = zone.pin.map((n) => n.toFixed(4));
     const job = getJSON(`https://api.weather.gov/points/${lat},${lon}`)
@@ -32,13 +48,41 @@ export function forecast(zone) {
         const [fc, grid] = await Promise.all([getJSON(p.forecast), getJSON(p.forecastGridData).catch(() => null)]);
         const out = digest(fc, grid);
         out.snow48 = amount(out.snow, Date.now(), Date.now() + 48 * 36e5);
+        // Don't replace a recent full forecast with one that lost its hourly data.
+        if (!out.hours.length && hit && !partial && Date.now() - hit.at < WX_KEEP) throw new Error('forecast-partial');
+        wxFailedAt.delete(key);
+        wxMemory.set(key, out);
         store.set('sessionStorage', key, out);
         return out;
+      })
+      .catch((err) => {
+        wxFailedAt.set(key, Date.now());
+        return fallback(err);
       })
       .finally(() => wxPending.delete(key));
     wxPending.set(key, job);
   }
   return wxPending.get(key);
+}
+
+/** Changes when a forecast should be redrawn: new data, a new hour or a failed refresh. */
+export const forecastStamp = (w) => [w.at, Math.floor(Date.now() / 36e5), !!w.refreshFailed].join();
+
+/**
+ * Calls `refresh` every minute while the page is visible, and as soon as someone
+ * returns to it or reconnects. Returns a function that stops it.
+ */
+export function keepFresh(refresh) {
+  const tick = () => { if (document.visibilityState === 'visible') refresh(); };
+  const reconnected = () => { wxFailedAt.clear(); tick(); };
+  const timer = setInterval(tick, 60 * 1000);
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('online', reconnected);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', tick);
+    window.removeEventListener('online', reconnected);
+  };
 }
 
 export const pointForecastUrl = (z) =>

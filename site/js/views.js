@@ -3,7 +3,7 @@ import { aspectRose, aspectNote, profileChart, wireProfile, SECTOR_NAMES } from 
 import { createMap, addTrails, bounds, pinElement, homeElement, lineKeys } from './map.js';
 import { KINDS } from './symbols.js';
 import * as svc from './services.js';
-import { watchOuts } from './wxdata.js';
+import { watchOuts, loadedAt } from './wxdata.js';
 import { renderForecast } from './wxview.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -173,6 +173,7 @@ export function homeView(root, { zones }) {
   }
 
   const weather = new Map();
+  const stamps = new Map();
   function paintWeather(slug) {
     const slot = list.querySelector(`[data-slug="${slug}"] [data-wx]`);
     const w = weather.get(slug);
@@ -180,7 +181,7 @@ export function homeView(root, { zones }) {
     if (!w) { slot.textContent = 'Forecast unavailable. Open the zone for forecast links.'; return; }
     const p = w.periods[0];
     const flags = watchOuts(w).map((f) => `<span class="wx-tag wx-tag--${f.kind}">${f.short}</span>`).join('');
-    slot.innerHTML = `<b>${esc(p.name)}: ${p.temp}°${p.unit}</b> ${esc(p.short)}. <span class="${w.snow48 >= 1 ? 'is-snow' : ''}">${snowText(w)}.</span>${flags ? `<span class="wx-tags" aria-label="Next 48 hours">${flags}</span>` : ''}`;
+    slot.innerHTML = `<b>${esc(p.name)}: ${p.temp}°${p.unit}</b> ${esc(p.short)}. <span class="${w.snow48 >= 1 ? 'is-snow' : ''}">${snowText(w)}.</span>${w.refreshFailed ? ` Couldn’t refresh; loaded ${loadedAt(w)}.` : ''}${flags ? `<span class="wx-tags" aria-label="Next 48 hours">${flags}</span>` : ''}`;
   }
 
   function render() {
@@ -249,16 +250,24 @@ export function homeView(root, { zones }) {
   const off = svc.onHome(render);
   let alive = true, resort;
   render();
-  zones.forEach((z) => svc.forecast(z)
-    .then((w) => { weather.set(z.slug, w); snow.set(z.slug, w.snow48); })
-    .catch(() => weather.set(z.slug, null))
-    .finally(() => {
-      if (!alive) return;
-      paintWeather(z.slug);
-      if (prefs.sort === 'snow') { clearTimeout(resort); resort = setTimeout(render, 600); }
-    }));
+  function showWeather(slug, w) {
+    if (!alive) return;
+    const stamp = w ? svc.forecastStamp(w) : 'failed';
+    if (stamps.get(slug) === stamp) return;
+    stamps.set(slug, stamp);
+    const before = snow.get(slug);
+    weather.set(slug, w);
+    snow.set(slug, w?.snow48);
+    paintWeather(slug);
+    // Rebuilding the list moves things around, so only do it when the order could change.
+    if (prefs.sort === 'snow' && before !== w?.snow48) { clearTimeout(resort); resort = setTimeout(render, 600); }
+  }
+  const loadWeather = () => zones.forEach((z) => svc.forecast(z)
+    .then((w) => showWeather(z.slug, w), () => showWeather(z.slug, null)));
+  loadWeather();
+  const stopRefresh = svc.keepFresh(loadWeather);
 
-  return () => { alive = false; clearTimeout(resort); off(); map?.remove(); };
+  return () => { alive = false; clearTimeout(resort); stopRefresh(); off(); map?.remove(); };
 }
 
 // ===========================================================================
@@ -384,15 +393,21 @@ function trailTable(z) {
 }
 
 function wireForecast(slot, z) {
-  let alive = true;
-  svc.forecast(z).then((w) => {
-    if (!alive) return;
+  let alive = true, shown;
+  const load = () => svc.forecast(z).then((w) => {
+    const stamp = svc.forecastStamp(w);
+    if (!alive || stamp === shown) return;
     renderForecast(slot, w);
+    shown = stamp;
   }).catch((err) => {
+    if (!alive || shown === 'failed') return;
     console.error(err);
-    if (alive) slot.innerHTML = '<p>The live forecast didn’t load. Use the forecast links below.</p>';
+    shown = 'failed';
+    slot.innerHTML = '<p>The live forecast didn’t load. Use the forecast links below.</p>';
   });
-  return () => { alive = false; };
+  load();
+  const stopRefresh = svc.keepFresh(load);
+  return () => { alive = false; stopRefresh(); };
 }
 
 function directionsTarget(z) {
