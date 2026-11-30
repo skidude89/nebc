@@ -335,10 +335,12 @@ function sourcesSection(z, trail) {
   }
   (z.extraLinks || []).forEach((l) => items.push(source(l.url, esc(l.label), esc(l.note || ''))));
   if (trail) {
+    if (trail.source) items.push(source(trail.source.url, esc(trail.source.label), 'Line geometry, from a downloadable trail file.'));
     trail.osmIds.forEach((id) => items.push(source(`https://www.openstreetmap.org/way/${id}`, `OpenStreetMap way ${id}`, 'Line geometry, © OpenStreetMap contributors (ODbL).')));
     items.push(usgsSource('Elevation data behind this line’s measurements. Not field-checked.'));
   } else {
-    if (z.trails.length) {
+    sketchSources(z.trails.filter((t) => t.source)).forEach((s) => items.push(source(s.url, esc(s.label), 'Geometry for mapped lines.')));
+    if (z.trails.some((t) => t.osmIds.length)) {
       const ways = z.trails.flatMap((t) => t.osmIds.map((id) => ext(`https://www.openstreetmap.org/way/${id}`, `way ${id}`)));
       items.push(source('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors', `Mapped lines (ODbL): ${ways.join(', ')}.`));
     }
@@ -348,6 +350,12 @@ function sourcesSection(z, trail) {
   }
   return `<section class="wide sources"><h2>Sources</h2><ul class="linklist">${items.join('')}</ul>
     <p class="fine"><a href="#/about">How this site uses its sources</a></p></section>`;
+}
+
+/** Who drew a zone's measured lines. */
+function lineOrigin(z) {
+  return [z.trails.some((t) => t.osmIds.length) && 'OpenStreetMap volunteers', z.trails.some((t) => t.source) && 'Trail Finder trail files']
+    .filter(Boolean).join(' and ');
 }
 
 function trailTable(z) {
@@ -372,7 +380,7 @@ function trailTable(z) {
       <thead><tr><th>Descent line</th><th><a href="#/scale">Rating</a></th><th>Steepest 200 ft</th><th>Average</th><th>Vertical</th><th>Length</th><th>Faces</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${up.length ? `<h3>Skin tracks</h3><ul class="uptracks">${up.map((t) => `<li><a href="#/zone/${z.slug}/${t.slug}">${esc(t.name)}</a><span>${ft(t.vertical)} gain, ${t.miles.toFixed(2)} mi</span></li>`).join('')}</ul>` : ''}
-    <p class="fine">Lines come from OpenStreetMap volunteers and measurements from USGS elevation data. ${z.kind === 'cta' ? 'CTA' : 'GBA'} hasn’t reviewed them, and a mapped line may cover only part of a run.</p>${sketched}${known}</section>`;
+    <p class="fine">Lines come from ${lineOrigin(z)}, and measurements from USGS elevation data. ${z.kind === 'cta' ? 'CTA' : 'GBA'} hasn’t reviewed them, and a mapped line may cover only part of a run.</p>${sketched}${known}</section>`;
 }
 
 function wireForecast(slot, z) {
@@ -505,7 +513,7 @@ export function trailView(root, { zone: z, trail: t }) {
       <h1>${esc(t.name)}</h1>
       <p>${up ? 'Skin track (uphill route)' : 'Descent line'} in ${esc(z.name)}, ${esc(z.town)}, ${z.state}</p>
       ${up ? '' : `<div class="trailhead__rating">${badge(t.maxPitch)}<span>${ratingFor(t.maxPitch).feel}</span></div>`}
-      ${t.unnamed ? '<p class="fine">The public map data has no name for this line, so we gave it a placeholder.</p>' : ''}
+      ${t.unnamed ? '<p class="fine">The source data has no separate name for this line, so we gave it a placeholder.</p>' : ''}
     </header>
     ${caveat(z)}
     ${z.alerts.filter((a) => a.level === 'avalanche').map((a) => `<div class="alert alert--avalanche"><strong>Avalanche hazard</strong><p>${esc(a.text)}</p></div>`).join('')}
@@ -596,7 +604,7 @@ export function aboutView(root, { zones, built }) {
       <li><b>GBA zone and CCC trail facts:</b> summarised from ${ext('https://granitebackcountryalliance.org', 'Granite Backcountry Alliance')} pages and its public glade map. Ability filters are our reading of GBA’s descriptions.</li>
       <li><b>CTA chapter zone facts:</b> summarised from ${ext('https://catamounttrail.org/bc-zones/', 'Catamount Trail Association')} pages, its public zone map and the zone maps it links. Ability filters are our reading of its descriptions, and some zones have none.</li>
       <li><b>Guidebook tour facts:</b> based on David Goodman’s <i>Best Backcountry Skiing in the Northeast</i>, summarised in our own words. Ability filters are our reading of its difficulty ratings. The book’s details may be out of date.</li>
-      <li><b>Trail lines:</b> © ${ext('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')} (ODbL).</li>
+      <li><b>Trail lines:</b> © ${ext('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')} (ODbL). Some Vermont lines come from ${ext('https://www.trailfinder.info', 'Trail Finder')} trail files.</li>
       <li><b>Route sketches:</b> ${sketchLinks(zones.flatMap((z) => z.sketches))}, from exported files. Drawn only, never measured or rated.</li>
       <li><b>Measurements:</b> ${ext('https://www.usgs.gov/3d-elevation-program', 'USGS 3D Elevation Program')}.</li>
       <li><b>Slope shading:</b> ${ext('https://granit24a.sr.unh.edu/image/rest/services/ImageServices/LiDAR_Bare_Earth_DEM_NH_2022/ImageServer', 'NH GRANIT 2022 bare-earth lidar')} in New Hampshire, USGS 3DEP in Maine, Vermont and in any gaps. Slope is measured over 4 m on a 2 m grid, only inside boxes around each zone.</li>

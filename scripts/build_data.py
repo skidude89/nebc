@@ -4,7 +4,7 @@ Run from the project root:  python scripts/build_data.py
 Needs Pillow. OSM geometry and elevation samples are cached in data/cache/ so reruns are offline.
 Delete the cache to refresh.
 """
-import io, json, math, pathlib, time, urllib.parse, urllib.request
+import hashlib, io, json, math, pathlib, time, urllib.parse, urllib.request
 
 from PIL import Image  # pip install pillow
 
@@ -14,6 +14,7 @@ CACHE = ROOT / "data" / "cache"
 TOURS = ROOT / "data" / "source" / "tours.json"
 CTA = ROOT / "data" / "source" / "cta_zones.json"
 SKETCHES = ROOT / "data" / "source" / "sketches.json"
+TRACED = ROOT / "data" / "source" / "traced.json"
 GPX_SKETCHES = ROOT / "data" / "source" / "gpx_sketches.json"
 CALTOPO = {"url": "https://caltopo.com/m/LA80", "label": "CalTopo map NH BC Skiing"}
 OUT = ROOT / "site" / "data" / "zones.json"
@@ -292,6 +293,22 @@ def load_sketches(slugs):
     return out
 
 
+def add_traced(zones, ways):
+    """Measured lines that come from a published trail file instead of OpenStreetMap."""
+    traced = json.loads(TRACED.read_text(encoding="utf-8")) if TRACED.exists() else {}
+    if unknown := set(traced) - {z["slug"] for z in zones}:
+        raise SystemExit(f"{TRACED.name} names unknown entries: {sorted(unknown)}")
+    for z in zones:
+        for t in traced.get(z["slug"], []):
+            ids = []
+            for part in t["parts"]:
+                # Keyed by shape, so a changed line never reuses cached elevations.
+                key = "tr" + hashlib.sha1(json.dumps(part).encode()).hexdigest()[:10]
+                ways[key] = part
+                ids.append(key)
+            z["osm"].append({"ids": ids, "name": t["name"], "role": t["role"], "unnamed": t["unnamed"], "source": t["source"]})
+
+
 def main():
     zones = load_zones()
     ids = sorted({i for z in zones for t in z["osm"] for i in t["ids"]})
@@ -302,6 +319,8 @@ def main():
         (CACHE / "osm_ways.json").write_text(json.dumps(ways), encoding="utf-8")
         if any(str(i) not in ways for i in missing):
             raise SystemExit(f"OpenStreetMap didn't return some ways: {missing}")
+
+    add_traced(zones, ways)
 
     # One request per pin: the pins are too far apart to share a raster.
     pins = cached("pin_elev.json", dict)
@@ -324,7 +343,7 @@ def main():
             stats = analyse(z["slug"], t, ways)
             trails.append({"slug": slugify(t["name"]), "name": t["name"], "role": t.get("role", "down"),
                            "unnamed": t.get("unnamed", False), "mapperDifficulty": t.get("mapperDifficulty"),
-                           "osmIds": t["ids"], **stats})
+                           "osmIds": [] if t.get("source") else t["ids"], "source": t.get("source"), **stats})
         z["trails"] = trails
 
         down = [t for t in trails if t["role"] == "down"]

@@ -62,7 +62,8 @@
         "note": "The CTA chapter for this zone."
       }
     ],
-    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg"
+    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg",
+    "ratingCaveat": "The chapter’s map draws braided lines without names. We rate only the longer pieces, which may start or end partway down. Shorter links and the ground between lines aren’t rated and may be steeper. One line filed under Sunrise Bowl reaches the top of Goshen Mountain, so the measured vertical is more than CTA’s 500 ft."
   },
   {
     "slug": "goshen-mountain",
@@ -132,7 +133,8 @@
         "note": "The CTA chapter for this zone."
       }
     ],
-    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg"
+    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg",
+    "ratingCaveat": "The chapter’s map draws braided lines without names. We rate only the longer pieces, which may start or end partway down. Shorter links and the ground between lines aren’t rated and may be steeper."
   },
   {
     "slug": "bear-brook-bowl",
@@ -201,7 +203,8 @@
         "note": "The CTA chapter for this zone."
       }
     ],
-    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg"
+    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg",
+    "ratingCaveat": "The chapter’s map draws braided lines without names. We rate only the longer pieces, which may start or end partway down. Shorter links and the ground between lines aren’t rated and may be steeper."
   },
   {
     "slug": "no-name",
@@ -266,7 +269,8 @@
         "note": "The CTA chapter for this zone."
       }
     ],
-    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg"
+    "mapUrl": "https://i0.wp.com/www.ridgelineoutdoorcollective.org/wp-content/uploads/2022/12/BrandonGapMapNEW-scaled.jpg",
+    "ratingCaveat": "The chapter’s map draws braided lines without names. We rate only the longer pieces, which may start or end partway down. Shorter links and the ground between lines aren’t rated and may be steeper."
   },
   {
     "slug": "skidoo",
@@ -457,7 +461,7 @@
   },
   {
     "slug": "dutch-hill",
-    "ratingCaveat": "Only some of the runs on DHASH’s map are measured and rated here. The glades and other runs aren’t. Steeper terrain may be missing.",
+    "ratingCaveat": "The glades aren’t measured or rated, and DHASH’s map marks two steep spots. Steeper terrain may be missing.",
     "name": "Dutch Hill",
     "kind": "cta",
     "town": "Readsboro",
@@ -743,7 +747,8 @@
         "note": "The chapter’s own difficulty notes."
       }
     ],
-    "mapUrl": "http://www.nekbc.org/uploads/1/4/0/3/140345427/wsf_bc_2022.pdf"
+    "mapUrl": "http://www.nekbc.org/uploads/1/4/0/3/140345427/wsf_bc_2022.pdf",
+    "ratingCaveat": "Each run is rated along one drawn line. The glades are wider than that line, and other parts may be steeper."
   },
   {
     "slug": "bartlett-mountain",
@@ -818,6 +823,7 @@
         "note": "The chapter’s own difficulty notes."
       }
     ],
-    "mapUrl": "http://www.nekbc.org/uploads/1/4/0/3/140345427/wsf_bc_2022.pdf"
+    "mapUrl": "http://www.nekbc.org/uploads/1/4/0/3/140345427/wsf_bc_2022.pdf",
+    "ratingCaveat": "Each run is rated along one drawn line. The glades are wider than that line, and other parts may be steeper."
   }
 ]
